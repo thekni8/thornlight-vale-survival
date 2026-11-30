@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thornlight Vale — a survival game</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<main id="stage">
+  <canvas id="game" width="1280" height="720"></canvas>
+
+  <div id="hud">
+    <div id="bars">
+      <div class="bar-row"><span id="hp-text">Health 100</span><div class="bar"><div id="hp-fill"></div></div></div>
+      <div class="bar-row"><span id="hunger-text">Hunger 100</span><div class="bar"><div id="hunger-fill"></div></div></div>
+      <div class="bar-row"><span>Stamina</span><div class="bar"><div id="stamina-fill"></div></div></div>
+    </div>
+    <div id="daybox">
+      <div id="dial"><div id="dial-hand"></div><div id="dial-sun"></div><div id="dial-moon"></div></div>
+      <div id="day-text">Day 1 of 4</div>
+      <div id="phase-text">Day</div>
+    </div>
+    <div id="objective">Gather wood, stone and fibre.</div>
+    <div id="toast"></div>
+    <div id="top-buttons">
+      <button type="button" id="btn-craft">Craft (C)</button>
+      <button type="button" id="btn-build">Build (B)</button>
+      <button type="button" id="btn-eat">Eat (Q)</button>
+      <button type="button" id="btn-bandage">Bandage (H)</button>
+      <button type="button" id="btn-pause">Pause</button>
+      <button type="button" id="btn-mute">Mute (M)</button>
+    </div>
+    <div id="inventory"></div>
+    <div id="hotbar"></div>
+    <div id="hint">WASD move · E gather · C craft · B build</div>
+  </div>
+
+  <section id="craft-panel" class="panel">
+    <h2>Crafting</h2>
+    <div id="craft-list"></div>
+  </section>
+  <section id="build-panel" class="panel">
+    <h2>Building</h2>
+    <div id="build-list"></div>
+  </section>
+
+  <div id="title-screen" class="overlay visible">
+    <div class="card">
+      <h1>Thornlight Vale</h1>
+      <p class="tagline">You are the lantern-keeper, stranded in a thorn-ringed vale.
+      Survive three nights, raise a signal beacon, and light it at dawn on day 4.</p>
+      <ul class="howto">
+        <li><b>WASD / arrows</b> move · <b>Shift</b> sprint · <b>mouse</b> aims</li>
+        <li><b>E</b> gather wood, stone, fibre and berries · <b>click / Space</b> attack</li>
+        <li><b>C</b> craft an axe, spear, torch, bandages and cooked food</li>
+        <li><b>B</b> build a campfire, workbench, tent, thorn walls and the beacon</li>
+        <li><b>Q</b> eat · <b>H</b> bandage · <b>1–5</b> hotbar · <b>Esc</b> pause · <b>M</b> mute</li>
+        <li>Bramblebacks rule the day. Gloomfangs hunt at night — firelight keeps them back.</li>
+      </ul>
+      <button type="button" id="btn-start" class="big">Start surviving</button>
+      <p id="best-line"></p>
+    </div>
+  </div>
+
+  <div id="pause-screen" class="overlay">
+    <div class="card">
+      <h1>Paused</h1>
+      <p>The vale waits.</p>
+      <button type="button" id="btn-resume" class="big">Resume</button>
+      <button type="button" id="btn-restart-pause" class="big secondary">Restart run</button>
+    </div>
+  </div>
+
+  <div id="death-screen" class="overlay">
+    <div class="card">
+      <h1>The vale claims another</h1>
+      <p id="death-stats"></p>
+      <button type="button" id="btn-restart-death" class="big">Try again</button>
+    </div>
+  </div>
+
+  <div id="victory-screen" class="overlay">
+    <div class="card">
+      <h1>Dawn — the beacon burns</h1>
+      <p>Your signal climbs over the thorns. Rescue is coming.</p>
+      <p id="victory-stats"></p>
+      <button type="button" id="btn-restart-victory" class="big">Play again</button>
+    </div>
+  </div>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

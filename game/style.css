@@ -1,0 +1,301 @@
+/* Thornlight Vale layout: a 1280x720 stage, readable HUD, panels and overlays. */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #10131c;
+  color: #f2ead8;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#stage {
+  position: relative;
+  width: min(100vw, calc(100vh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  max-width: 1280px;
+}
+
+#game {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: 6px;
+  background: #4d7c4a;
+}
+
+#hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  font-size: clamp(12px, 1.5vw, 19px);
+}
+
+#bars {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  width: 300px;
+  background: rgba(12, 16, 12, 0.72);
+  border: 2px solid rgba(255, 233, 163, 0.35);
+  border-radius: 10px;
+  padding: 9px 12px;
+}
+
+.bar-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 4px 0;
+}
+
+.bar-row span {
+  width: 112px;
+  font-weight: 700;
+  font-size: 0.92em;
+  white-space: nowrap;
+}
+
+.bar {
+  flex: 1;
+  height: 15px;
+  background: rgba(0, 0, 0, 0.55);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+#hp-fill { height: 100%; background: #e85d4a; width: 100%; }
+#hunger-fill { height: 100%; background: #ff9d3c; width: 100%; }
+#stamina-fill { height: 100%; background: #7fc96a; width: 100%; }
+
+#daybox {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 150px;
+  text-align: center;
+  background: rgba(12, 16, 12, 0.72);
+  border: 2px solid rgba(255, 233, 163, 0.35);
+  border-radius: 10px;
+  padding: 8px;
+}
+
+#dial {
+  position: relative;
+  width: 62px;
+  height: 62px;
+  margin: 0 auto 4px;
+  border-radius: 50%;
+  border: 3px solid #ffe9a3;
+  background: linear-gradient(#87b7d9 50%, #1c1c46 50%);
+}
+
+#dial-sun, #dial-moon {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+#dial-sun { background: #ffd97a; top: 4px; left: 24px; }
+#dial-moon { background: #dfe6f5; bottom: 4px; left: 24px; }
+
+#dial-hand {
+  position: absolute;
+  left: 29px;
+  top: 6px;
+  width: 4px;
+  height: 25px;
+  background: #fff;
+  border-radius: 2px;
+  transform-origin: 2px 25px;
+}
+
+#day-text { font-weight: 800; font-size: 1.05em; }
+#phase-text { font-size: 0.92em; color: #ffe9a3; }
+
+#objective {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 46%;
+  text-align: center;
+  font-weight: 800;
+  font-size: 1.12em;
+  background: rgba(12, 16, 12, 0.72);
+  border: 2px solid rgba(255, 233, 163, 0.4);
+  border-radius: 10px;
+  padding: 8px 16px;
+}
+
+#toast {
+  position: absolute;
+  top: 78px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-weight: 700;
+  background: rgba(20, 24, 16, 0.8);
+  border-radius: 8px;
+  padding: 6px 14px;
+  transition: opacity 0.3s;
+}
+
+#top-buttons {
+  position: absolute;
+  top: 154px;
+  right: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  pointer-events: auto;
+}
+
+button {
+  font: inherit;
+  font-weight: 700;
+  color: #241a0e;
+  background: #ffe9a3;
+  border: 2px solid #a8894f;
+  border-radius: 8px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) { background: #fff3c4; }
+button:disabled { background: #8a8272; border-color: #6a6455; color: #3a362c; cursor: default; }
+button.big { font-size: 1.15em; padding: 10px 22px; margin: 6px; }
+button.secondary { background: #d8cba8; }
+
+#inventory {
+  position: absolute;
+  left: 12px;
+  bottom: 74px;
+  max-width: 52%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.inv-item {
+  background: rgba(12, 16, 12, 0.75);
+  border: 1.5px solid rgba(255, 233, 163, 0.35);
+  border-radius: 7px;
+  padding: 3px 9px;
+  font-size: 0.95em;
+}
+
+.inv-item b { color: #ffe9a3; }
+
+#hotbar {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  display: flex;
+  gap: 6px;
+  pointer-events: auto;
+}
+
+.hotbar-slot {
+  width: 92px;
+  background: rgba(12, 16, 12, 0.78);
+  border: 2px solid rgba(255, 233, 163, 0.3);
+  border-radius: 9px;
+  padding: 5px 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-size: 0.9em;
+}
+
+.hotbar-slot.active { border-color: #ffe9a3; background: rgba(70, 56, 20, 0.85); }
+.hotbar-key { font-weight: 800; color: #ffe9a3; }
+.hotbar-label { font-weight: 700; }
+.hotbar-count { margin-left: auto; color: #ffe9a3; }
+
+#hint {
+  position: absolute;
+  bottom: 14px;
+  left: 62%;
+  transform: translateX(-50%);
+  background: rgba(12, 16, 12, 0.65);
+  border-radius: 7px;
+  padding: 4px 12px;
+  font-size: 0.92em;
+  white-space: nowrap;
+}
+
+.panel {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 520px;
+  max-width: 92%;
+  max-height: 88%;
+  overflow-y: auto;
+  background: rgba(16, 20, 14, 0.98);
+  border: 2.5px solid #ffe9a3;
+  border-radius: 12px;
+  padding: 12px 16px;
+  display: none;
+  z-index: 5;
+}
+
+.panel.open { display: block; }
+.panel h2 { margin: 2px 0 10px; font-size: 1.3em; }
+
+.panel-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 0;
+  border-top: 1px solid rgba(255, 233, 163, 0.2);
+}
+
+.panel-main { flex: 1; display: flex; flex-direction: column; }
+.panel-name { font-weight: 800; font-size: 1.05em; }
+.panel-cost { color: #ffe9a3; font-size: 0.95em; }
+.panel-blurb { color: #cfd8c2; font-size: 0.9em; }
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(8, 10, 18, 0.55);
+  z-index: 10;
+}
+
+.overlay.visible { display: flex; }
+
+/* Victory card sits left so the lit beacon and shelter stay in frame. */
+#victory-screen { justify-content: flex-start; padding-left: 30px; }
+#victory-screen .card { max-width: 500px; }
+
+.card {
+  max-width: 620px;
+  width: 88%;
+  text-align: center;
+  background: rgba(16, 20, 14, 0.95);
+  border: 3px solid #ffe9a3;
+  border-radius: 16px;
+  padding: 26px 32px;
+}
+
+.card h1 { margin: 0 0 10px; font-size: 2.1em; color: #ffe9a3; }
+.tagline { font-size: 1.08em; line-height: 1.45; }
+.howto { text-align: left; line-height: 1.55; font-size: 1.02em; }
+#best-line { color: #bfe8a8; font-weight: 700; }
